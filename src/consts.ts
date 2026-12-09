@@ -1,4 +1,4 @@
-// Zentrale Angaben – alle mit [PLATZHALTER] markierten Werte bitte ersetzen.
+// Zentrale Angaben zur Person und zur Website.
 export const SITE = {
   lang: 'de',
   locale: 'de_DE',
