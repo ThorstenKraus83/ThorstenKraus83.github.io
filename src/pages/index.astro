@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { SITE, CERTIFICATES } from '../consts';
+import { getPosts } from '../lib';
+const posts = (await getPosts()).slice(0, 3);
+const certShort = CERTIFICATES.map((c) => c.name.match(/\(([^)]+)\)$/)?.[1] ?? c.name).join(' · ').replaceAll('-', '‑'); // geschützter Bindestrich: kein Umbruch in „AZ-900“
+
+const focus = [
+  { title: 'Softwarearchitektur', text: 'Tragfähige Strukturen für Systeme, die wachsen dürfen – pragmatisch statt dogmatisch.' },
+  { title: 'Agentisches Coding', text: 'KI-Agenten als Teammitglieder: Workflows, Leitplanken und Qualität im Alltag.' },
+  { title: '.NET & Cloud', text: 'Moderne Web-Plattformen mit .NET, Angular und Microsoft Azure – vom Backend bis zur User Experience.' },
+];
+---
+<Base>
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow">{SITE.jobTitle}</p>
+      <h1 id="hero-title">Hallo, ich bin Thorsten. Ich entwerfe Software&shy;architekturen – <span class="hl">zunehmend gemeinsam mit KI&#8209;Agenten.</span></h1>
+      <p class="lead">Softwarearchitekt und Gruppenleiter bei {SITE.employer.name} in {SITE.city}. Ich bringe KI in die Softwareentwicklung – mit Begeisterung, aber auch mit kritischer Brille.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/ueber-mich/">Mehr über mich <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="/blog/">Zum Blog</a>
+      </div>
+    </div>
+    <aside class="profile-card" aria-labelledby="profile-title">
+      <h2 id="profile-title">Auf einen Blick</h2>
+      <dl class="facts">
+        <div><dt>Rolle</dt><dd>{SITE.jobTitle}</dd></div>
+        <div><dt>Unternehmen</dt><dd>{SITE.employer.name}</dd></div>
+        <div><dt>Standort</dt><dd>{SITE.location}</dd></div>
+        <div><dt>Zertifizierungen</dt><dd>{certShort}</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="focus-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Schwerpunkte</p>
+        <h2 id="focus-title">Woran ich arbeite</h2>
+      </div>
+      <ul class="grid grid--3" role="list">
+        {focus.map((f, i) => (
+          <li class="card"><span class="card-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{f.title}</h3><p>{f.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="posts-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Blog</p>
+        <h2 id="posts-title">Neu im Blog</h2>
+      </div>
+      <PostList posts={posts} headingLevel={3} />
+      <p class="section-foot"><a class="link-more" href="/blog/">Alle Artikel ansehen <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+</Base>

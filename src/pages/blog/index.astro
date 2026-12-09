@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { SITE } from '../../consts';
+import { getPosts } from '../../lib';
+const posts = await getPosts();
+const jsonLd = [{
+  '@type': 'Blog',
+  '@id': new URL('/blog/#blog', Astro.site).href,
+  url: new URL('/blog/', Astro.site).href,
+  name: `Blog von ${SITE.name}`,
+  inLanguage: SITE.lang,
+  author: { '@id': new URL('/#person', Astro.site).href },
+}];
+---
+<Base title="Blog" description="Artikel über Softwarearchitektur, KI-unterstützte Entwicklung und agentisches Coding." jsonLd={jsonLd}>
+  <header class="wrap page-header">
+    <p class="eyebrow">Blog</p>
+    <h1>Notizen zu Architektur &amp; Agenten</h1>
+    <p class="lead">Gedanken, Erfahrungen und Muster aus der Praxis.</p>
+  </header>
+  <section class="wrap page-end" aria-label="Alle Artikel">
+    <PostList posts={posts} />
+  </section>
+</Base>

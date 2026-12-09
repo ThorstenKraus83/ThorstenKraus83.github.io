@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, CERTIFICATES } from '../consts';
+
+const stations = [
+  { period: '[seit 20XX]', role: 'Softwarearchitekt und Gruppenleiter', org: 'SEW-EURODRIVE', text: '[PLATZHALTER: Verantwortung, Architekturthemen, Team, Erfolge.]' },
+  { period: '[20XX – 20XX]', role: '[Position]', org: '[Unternehmen]', text: '[Kurzbeschreibung.]' },
+  { period: '[20XX – 20XX]', role: '[Studium / Ausbildung]', org: '[Hochschule]', text: '[Abschluss, Schwerpunkt.]' },
+];
+const skills = ['Softwarearchitektur (iSAQB)', '.NET', 'Angular', 'Microsoft Azure', 'Azure AI', 'Scrum', 'Teamführung', 'KI-unterstützte Entwicklung', 'Agentisches Coding'];
+
+const jsonLd = [{
+  '@type': 'ProfilePage',
+  '@id': new URL('/ueber-mich/#profilepage', Astro.site).href,
+  url: new URL('/ueber-mich/', Astro.site).href,
+  name: `Über ${SITE.name}`,
+  inLanguage: SITE.lang,
+  mainEntity: { '@id': new URL('/#person', Astro.site).href },
+}];
+---
+<Base title="Über mich" description={`Werdegang, Schwerpunkte und Kompetenzen von ${SITE.name}, ${SITE.jobTitle}.`} type="profile" jsonLd={jsonLd}>
+  <article class="wrap page-end">
+    <header class="page-header">
+      <p class="eyebrow">Über mich</p>
+      <h1>Architektur mit Haltung, Code mit Agenten.</h1>
+      <p class="lead">Ich bin Softwarearchitekt und Gruppenleiter bei SEW-EURODRIVE und lebe in der Region Karlsruhe.</p>
+    </header>
+
+    <div class="split">
+      <h2 class="split-label" id="haltung">Haltung</h2>
+      <div class="prose">
+        <p>Mich begeistert, wie Künstliche Intelligenz Softwarearchitekturen und Entwicklungsprozesse verändert. Gleichzeitig bin ich überzeugt: KI ist kein Allheilmittel. Es braucht eine bewusste Entwicklermentalität und eine kritische Kultur, die nicht nur das „Was“, sondern auch das „Wie“ hinterfragt. Menschliche Expertise, ethische Verantwortung und kreative Problemlösung bleiben im Zentrum.</p>
+        <p>[PLATZHALTER: Wie du zur Softwarearchitektur gekommen bist und woran du gerade arbeitest.]</p>
+      </div>
+    </div>
+
+    <section class="split" aria-labelledby="werdegang">
+      <h2 class="split-label" id="werdegang">Werdegang</h2>
+      <ol class="timeline" aria-labelledby="werdegang">
+        {stations.map((s) => (
+          <li>
+            <p class="meta">{s.period}</p>
+            <h3>{s.role} · {s.org}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="split" aria-labelledby="kompetenzen">
+      <h2 class="split-label" id="kompetenzen">Kompetenzen</h2>
+      <ul class="tags" aria-labelledby="kompetenzen">
+        {skills.map((s) => <li>{s}</li>)}
+      </ul>
+    </section>
+
+    <section class="split" aria-labelledby="zertifikate">
+      <h2 class="split-label" id="zertifikate">Zertifizierungen</h2>
+      <ul class="grid" aria-labelledby="zertifikate">
+        {CERTIFICATES.map((c) => (
+          <li class="card card--cert"><h3>{c.name}</h3><p>{c.issuer}</p></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="cta-panel" aria-labelledby="kontakt">
+      <div>
+        <h2 id="kontakt">Kontakt</h2>
+        <p>Am besten per E-Mail an <a href={`mailto:${SITE.email}`}>{SITE.email}</a> oder über
+          {SITE.sameAs.map((url, i) => (
+            <>{i > 0 && ' bzw. '}<a href={url} rel="me">{url.includes('linkedin') ? 'LinkedIn' : new URL(url).hostname.replace('www.', '')}</a></>
+          ))}.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href={`mailto:${SITE.email}`}>E-Mail schreiben</a>
+      </div>
+    </section>
+  </article>
+</Base>

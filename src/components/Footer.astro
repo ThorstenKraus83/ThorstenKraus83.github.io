@@ -1,0 +1,22 @@
+---
+import { SITE } from '../consts';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <strong>{SITE.name}</strong>
+      <p>{SITE.jobTitle} · {SITE.city}</p>
+    </div>
+    <nav aria-label="Rechtliches und Feeds">
+      <ul class="footer-links">
+        <li><a href="/impressum/">Impressum</a></li>
+        <li><a href="/datenschutz/">Datenschutz</a></li>
+        <li><a href="/rss.xml">RSS</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <div class="wrap"><p class="footer-copy">© {year} {SITE.name}</p></div>
+  </div>
+</footer>

@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib';
+interface Props { posts: CollectionEntry<'blog'>[]; headingLevel?: 2 | 3 }
+const { posts, headingLevel = 2 } = Astro.props;
+const H = `h${headingLevel}`;
+---
+<ul class="post-list" role="list">
+  {posts.map((post) => (
+    <li class="post-card">
+      <article>
+        <H class="post-card-title"><a href={`/blog/${post.id}/`}>{post.data.title}</a></H>
+        <p class="meta"><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time></p>
+        <p>{post.data.description}</p>
+      </article>
+    </li>
+  ))}
+</ul>
