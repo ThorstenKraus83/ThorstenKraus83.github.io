@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
+import Portrait from '../components/Portrait.astro';
 import { SITE, CERTIFICATES } from '../consts';
 import { getPosts } from '../lib';
 const posts = (await getPosts()).slice(0, 3);
@@ -24,6 +25,7 @@ const focus = [
       </div>
     </div>
     <aside class="profile-card" aria-labelledby="profile-title">
+      <Portrait class="profile-photo" sizes="(min-width: 64em) 22rem, (min-width: 40em) 36rem, calc(100vw - 2.5rem)" priority />
       <h2 id="profile-title">Auf einen Blick</h2>
       <dl class="facts">
         <div><dt>Rolle</dt><dd>{SITE.jobTitle}</dd></div>

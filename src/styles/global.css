@@ -201,6 +201,12 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 .page-header { padding-block: var(--space-xl) var(--space-l); }
 .page-header h1 { max-width: 20ch; }
 .page-header .lead { margin-bottom: 0; }
+.page-header--portrait { display: grid; gap: var(--space-l); align-items: end; }
+.page-header--portrait > picture { order: -1; } /* mobil: Foto über der Überschrift */
+.portrait {
+  width: 9rem; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius);
+  background: var(--surface-alt); box-shadow: var(--shadow-md);
+}
 
 /* Buttons */
 .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: var(--space-l); }
@@ -234,6 +240,11 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 /* Steckbrief (Startseite) */
 .profile-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-md); padding: var(--space-m) var(--space-m) var(--space-s); }
 .profile-card h2 { font: 600 var(--step--2)/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--space-s); }
+.profile-card { overflow: hidden; }
+.profile-photo {
+  width: calc(100% + 2 * var(--space-m)); max-width: none; margin: calc(-1 * var(--space-m)) calc(-1 * var(--space-m)) var(--space-m);
+  aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; background: var(--surface-alt);
+}
 .facts { margin: 0; }
 .facts div { display: grid; gap: 0.1rem; padding-block: 0.85rem; border-top: 1px solid var(--border); }
 .facts dt { font-size: var(--step--2); color: var(--muted); font-weight: 500; }
@@ -330,10 +341,14 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
   .post-card .meta { grid-row: 1 / 3; padding-top: 0.35em; }
   .cta-panel { padding: var(--space-l); }
   .footer-inner { grid-template-columns: 1fr auto; align-items: center; }
+  .page-header--portrait { grid-template-columns: minmax(0, 1fr) auto; }
+  .page-header--portrait > picture { order: 0; }
+  .portrait { width: 14rem; }
 }
 @media (min-width: 64em) {
   .hero { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-xl); }
   .grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .portrait { width: 18rem; }
   .cta-panel { display: flex; align-items: center; justify-content: space-between; gap: var(--space-l); }
   .cta-panel .actions { margin-top: 0; flex: none; }
   .split { grid-template-columns: 15rem minmax(0, 1fr); gap: var(--space-l); }

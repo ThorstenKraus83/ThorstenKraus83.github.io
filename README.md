@@ -21,7 +21,8 @@ npm run preview
 | Über mich / Werdegang / Skills | `src/pages/ueber-mich.astro` |
 | Blogartikel | `src/content/blog/*.md` (Frontmatter: title, description, pubDate, tags, draft) |
 | Impressum / Datenschutz | `src/pages/impressum.astro`, `src/pages/datenschutz.astro` |
-| Social-Vorschaubild | `public/og-default.png` (1200×630) |
+| Social-Vorschaubild | `public/og-image.jpg` (1200×630) |
+| Porträtfoto | `src/assets/thorsten-kraus.jpg` (wird beim Build als WebP/JPEG in mehreren Größen erzeugt) |
 
 Alle Platzhalter sind mit `[PLATZHALTER]` bzw. `[...]` markiert: `grep -rn "\[" src/`.
 

@@ -1,0 +1,28 @@
+---
+// Porträtfoto, zur Build-Zeit als WebP (Fallback JPEG) in mehreren Breiten erzeugt.
+// AVIF ist bewusst weggelassen: Bei diesem Foto waren die AVIF-Dateien größer als WebP.
+import { Picture } from 'astro:assets';
+import portrait from '../assets/thorsten-kraus.jpg';
+import { SITE } from '../consts';
+
+interface Props {
+  class?: string;
+  sizes: string;
+  /** true für Bilder im sichtbaren Bereich beim Laden (LCP) */
+  priority?: boolean;
+}
+const { class: className, sizes, priority = false } = Astro.props;
+---
+<Picture
+  src={portrait}
+  alt={`Porträt von ${SITE.name}`}
+  formats={['webp']}
+  fallbackFormat="jpg"
+  widths={[320, 480, 640, 960]}
+  sizes={sizes}
+  quality={72}
+  class={className}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : 'auto'}
+  decoding="async"
+/>

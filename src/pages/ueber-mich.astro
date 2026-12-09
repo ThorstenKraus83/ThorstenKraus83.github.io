@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE, CERTIFICATES, EDUCATION } from '../consts';
+import Portrait from '../components/Portrait.astro';
 
 // Quelle: LinkedIn-Profil (Stand Dezember 2026). Zeiträume als YYYY-MM, to = null bedeutet „heute“.
 const stations = [
@@ -27,10 +28,13 @@ const jsonLd = [{
 ---
 <Base title="Über mich" description={`Werdegang, Schwerpunkte und Kompetenzen von ${SITE.name}, ${SITE.jobTitle}.`} type="profile" jsonLd={jsonLd}>
   <article class="wrap page-end">
-    <header class="page-header">
-      <p class="eyebrow">Über mich</p>
-      <h1>Architektur mit Haltung, Code mit Agenten.</h1>
-      <p class="lead">Ich bin {SITE.jobTitle} bei {SITE.employer.name} und lebe in der Region Karlsruhe.</p>
+    <header class="page-header page-header--portrait">
+      <div>
+        <p class="eyebrow">Über mich</p>
+        <h1>Architektur mit Haltung, Code mit Agenten.</h1>
+        <p class="lead">Ich bin {SITE.jobTitle} bei {SITE.employer.name} und lebe in der Region Karlsruhe.</p>
+      </div>
+      <Portrait class="portrait" sizes="(min-width: 64em) 20rem, (min-width: 40em) 16rem, 12rem" priority />
     </header>
 
     <div class="split">

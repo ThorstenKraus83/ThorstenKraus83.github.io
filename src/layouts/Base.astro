@@ -3,6 +3,8 @@ import '../styles/global.css';
 import { SITE, CERTIFICATES, EDUCATION } from '../consts';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { getImage } from 'astro:assets';
+import portrait from '../assets/thorsten-kraus.jpg';
 
 interface Props {
   title?: string;
@@ -26,8 +28,9 @@ const {
 
 const fullTitle = title ? `${title} · ${SITE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL('/og-default.png', Astro.site).href;
+const ogImage = new URL('/og-image.jpg', Astro.site).href;
 const personId = new URL('/#person', Astro.site).href;
+const personImage = await getImage({ src: portrait, width: 640, format: 'jpg', quality: 80 });
 
 const graph = {
   '@context': 'https://schema.org',
@@ -37,6 +40,7 @@ const graph = {
       '@id': personId,
       name: SITE.name,
       jobTitle: SITE.jobTitle,
+      image: new URL(personImage.src, Astro.site).href,
       url: new URL('/', Astro.site).href,
       email: `mailto:${SITE.email}`,
       sameAs: SITE.sameAs,
@@ -91,6 +95,9 @@ const graph = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE.name} – ${SITE.jobTitle}`} />
     <meta name="twitter:card" content="summary_large_image" />
     {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
     {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
