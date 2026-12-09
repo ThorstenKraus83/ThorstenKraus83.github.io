@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SITE, ADDRESS } from '../consts';
 ---
 <Base title="Impressum" description="Impressum und Anbieterkennzeichnung gemäß § 5 DDG." noindex>
   <article class="wrap">
@@ -9,12 +10,15 @@ import Base from '../layouts/Base.astro';
     </header>
     <div class="prose page-end">
       <h2>Angaben gemäß § 5 DDG</h2>
-      <p>[Vorname Nachname]<br />[Straße Hausnummer]<br />[PLZ Ort]</p>
+      <p>{SITE.name}<br />{ADDRESS.street}<br />{ADDRESS.postalCode} {ADDRESS.city}</p>
       <h2>Kontakt</h2>
-      <p>E-Mail: [kontakt@example.com]</p>
+      <p>E-Mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-      <p>[Vorname Nachname], Anschrift wie oben</p>
-      <p><em>[PLATZHALTER – bitte rechtlich prüfen lassen bzw. mit einem Impressum-Generator erstellen.]</em></p>
+      <p>{SITE.name}, Anschrift wie oben</p>
+      <h2>Haftung für Links</h2>
+      <p>Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für diese fremden Inhalte kann ich daher keine Gewähr übernehmen; verantwortlich ist stets der jeweilige Anbieter oder Betreiber der verlinkten Seiten. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar. Sollten mir Rechtsverletzungen bekannt werden, entferne ich derartige Links umgehend.</p>
+      <h2>Urheberrecht</h2>
+      <p>Die Inhalte und Werke auf dieser Website unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen meiner schriftlichen Zustimmung. Soweit Inhalte nicht von mir erstellt wurden, werden die Urheberrechte Dritter beachtet und entsprechend gekennzeichnet.</p>
     </div>
   </article>
 </Base>

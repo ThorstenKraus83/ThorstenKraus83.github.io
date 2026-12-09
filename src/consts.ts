@@ -12,7 +12,7 @@ export const SITE = {
   region: 'Baden-Württemberg',
   country: 'DE',
   location: 'Karlsruhe, Deutschland',
-  email: 'kontakt@example.com', // [PLATZHALTER]
+  email: 'ThorstenKraus@gmx.net',
   sameAs: [
     'https://www.linkedin.com/in/thorsten-kraus-9147272a9/',
   ],
@@ -41,3 +41,10 @@ export const NAV = [
   { href: '/ueber-mich/', label: 'Über mich' },
   { href: '/blog/', label: 'Blog' },
 ];
+
+// Ladungsfähige Anschrift für Impressum und Datenschutzerklärung
+export const ADDRESS = {
+  street: 'Maria-Matheis-Straße 3',
+  postalCode: '76199',
+  city: 'Karlsruhe',
+};
