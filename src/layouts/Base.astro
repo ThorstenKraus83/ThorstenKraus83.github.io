@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, CERTIFICATES } from '../consts';
+import { SITE, CERTIFICATES, EDUCATION } from '../consts';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -46,6 +46,7 @@ const graph = {
         '@type': 'Place',
         address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: SITE.country },
       },
+      alumniOf: EDUCATION.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.school.replace(/\s*\(.*\)$/, '') })),
       hasCredential: CERTIFICATES.map((c) => ({
         '@type': 'EducationalOccupationalCredential',
         name: c.name,

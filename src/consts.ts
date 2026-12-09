@@ -6,7 +6,8 @@ export const SITE = {
   title: 'Thorsten Kraus – Softwarearchitektur & agentisches Coding',
   description:
     'Thorsten Kraus, Softwarearchitekt und Gruppenleiter bei SEW-EURODRIVE in Karlsruhe: Softwarearchitektur, .NET, Cloud und KI-unterstütztes, agentisches Coding. Profil und Blog.',
-  jobTitle: 'Softwarearchitekt und Gruppenleiter',
+  jobTitle: 'Gruppenleiter Digital Experience Engineering und Softwarearchitekt',
+  shortTitle: 'Gruppenleiter & Softwarearchitekt', // kompakte Variante für Eyebrow und Footer
   employer: { name: 'SEW-EURODRIVE', url: 'https://www.sew-eurodrive.de' },
   city: 'Karlsruhe',
   region: 'Baden-Württemberg',
@@ -48,3 +49,9 @@ export const ADDRESS = {
   postalCode: '76199',
   city: 'Karlsruhe',
 };
+
+// Studium (Quelle: LinkedIn). Zeiträume als YYYY-MM.
+export const EDUCATION = [
+  { from: '2009-10', to: '2012-09', degree: 'Bachelor of Science, Economics', school: 'FernUniversität in Hagen', focus: 'BWL, VWL, Marketing, strategische Planung' },
+  { from: '2007-09', to: '2009-03', degree: 'Master of Science, Informatik', school: 'Hochschule Karlsruhe (HKA)', focus: '' },
+];

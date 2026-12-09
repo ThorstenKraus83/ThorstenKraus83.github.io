@@ -1,12 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE, CERTIFICATES } from '../consts';
+import { SITE, CERTIFICATES, EDUCATION } from '../consts';
 
+// Quelle: LinkedIn-Profil (Stand Dezember 2026). Zeiträume als YYYY-MM, to = null bedeutet „heute“.
 const stations = [
-  { period: '[seit 20XX]', role: 'Softwarearchitekt und Gruppenleiter', org: 'SEW-EURODRIVE', text: '[PLATZHALTER: Verantwortung, Architekturthemen, Team, Erfolge.]' },
-  { period: '[20XX – 20XX]', role: '[Position]', org: '[Unternehmen]', text: '[Kurzbeschreibung.]' },
-  { period: '[20XX – 20XX]', role: '[Studium / Ausbildung]', org: '[Hochschule]', text: '[Abschluss, Schwerpunkt.]' },
+  { from: '2024-07', to: null, role: 'Gruppenleiter Digital Experience Engineering', org: 'SEW-EURODRIVE', place: 'Bruchsal' },
+  { from: '2021-06', to: '2024-06', role: 'Experte Software-Architekt Individualentwicklung', org: 'SEW-EURODRIVE', place: 'Bruchsal' },
+  { from: '2013-06', to: '2021-05', role: 'Software Design / Engineering', org: 'SEW-EURODRIVE', place: 'Bruchsal' },
+  { from: '2012-04', to: '2013-06', role: 'Senior Software-Entwickler', org: 'PTV Group', place: 'Karlsruhe' },
+  { from: '2009-04', to: '2013-03', role: 'Softwareingenieur', org: 'PTV Group', place: 'Karlsruhe' },
+  { from: '2003-07', to: '2003-09', role: 'Systemadministrator und Anwendungsentwickler', org: 'Forschungszentrum Karlsruhe', place: 'Karlsruhe' },
+  { from: '2000-10', to: '2003-07', role: 'Ausbildung zum Fachinformatiker', org: 'Forschungszentrum Karlsruhe', place: 'Karlsruhe' },
 ];
+const monthYear = (ym: string) =>
+  new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric' }).format(new Date(`${ym}-01T12:00:00Z`));
 const skills = ['Softwarearchitektur (iSAQB)', '.NET', 'Angular', 'Microsoft Azure', 'Azure AI', 'Scrum', 'Teamführung', 'KI-unterstützte Entwicklung', 'Agentisches Coding'];
 
 const jsonLd = [{
@@ -23,14 +30,14 @@ const jsonLd = [{
     <header class="page-header">
       <p class="eyebrow">Über mich</p>
       <h1>Architektur mit Haltung, Code mit Agenten.</h1>
-      <p class="lead">Ich bin Softwarearchitekt und Gruppenleiter bei SEW-EURODRIVE und lebe in der Region Karlsruhe.</p>
+      <p class="lead">Ich bin {SITE.jobTitle} bei {SITE.employer.name} und lebe in der Region Karlsruhe.</p>
     </header>
 
     <div class="split">
       <h2 class="split-label" id="haltung">Haltung</h2>
       <div class="prose">
         <p>Mich begeistert, wie Künstliche Intelligenz Softwarearchitekturen und Entwicklungsprozesse verändert. Gleichzeitig bin ich überzeugt: KI ist kein Allheilmittel. Es braucht eine bewusste Entwicklermentalität und eine kritische Kultur, die nicht nur das „Was“, sondern auch das „Wie“ hinterfragt. Menschliche Expertise, ethische Verantwortung und kreative Problemlösung bleiben im Zentrum.</p>
-        <p>[PLATZHALTER: Wie du zur Softwarearchitektur gekommen bist und woran du gerade arbeitest.]</p>
+        <p>Angefangen habe ich mit einer Ausbildung zum Fachinformatiker. Über ein Masterstudium in Informatik und mehrere Jahre als Softwareingenieur bin ich zur Softwarearchitektur gekommen – heute verbinde ich sie mit der Führung eines Teams. Inzwischen blicke ich auf über 20 Jahre Praxis zurück, davon mehr als 13 Jahre bei SEW-EURODRIVE. Ein zusätzliches Studium in BWL und VWL schlägt für mich die Brücke zwischen Technik und Business.</p>
       </div>
     </div>
 
@@ -39,9 +46,27 @@ const jsonLd = [{
       <ol class="timeline" aria-labelledby="werdegang">
         {stations.map((s) => (
           <li>
-            <p class="meta">{s.period}</p>
-            <h3>{s.role} · {s.org}</h3>
-            <p>{s.text}</p>
+            <p class="meta">
+              {s.to
+                ? <><time datetime={s.from}>{monthYear(s.from)}</time> – <time datetime={s.to}>{monthYear(s.to)}</time></>
+                : <>seit <time datetime={s.from}>{monthYear(s.from)}</time></>}
+            </p>
+            <h3>{s.role}</h3>
+            <p>{s.org} · {s.place}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="split" aria-labelledby="ausbildung">
+      <h2 class="split-label" id="ausbildung">Ausbildung</h2>
+      <ol class="timeline" aria-labelledby="ausbildung">
+        {EDUCATION.map((e) => (
+          <li>
+            <p class="meta"><time datetime={e.from}>{monthYear(e.from)}</time> – <time datetime={e.to}>{monthYear(e.to)}</time></p>
+            <h3>{e.degree}</h3>
+            <p>{e.school}</p>
+            {e.focus && <p class="timeline-note">Schwerpunkte: {e.focus}</p>}
           </li>
         ))}
       </ol>
