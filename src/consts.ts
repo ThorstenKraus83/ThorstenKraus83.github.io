@@ -54,4 +54,5 @@ export const ADDRESS = {
 export const EDUCATION = [
   { from: '2009-10', to: '2012-09', degree: 'Bachelor of Science, Economics', school: 'FernUniversität in Hagen', focus: 'BWL, VWL, Marketing, strategische Planung' },
   { from: '2007-09', to: '2009-03', degree: 'Master of Science, Informatik', school: 'Hochschule Karlsruhe (HKA)', focus: '' },
+  { from: '2004-09', to: '2007-09', degree: 'Bachelor of Science, Informatik', school: 'Hochschule Karlsruhe (HKA)', focus: 'Verteilte Systeme, objektorientierte Programmierung, Software-Architekturen, Algorithmen, Multimedia, Datenbanken, mobile Anwendungen' },
 ];

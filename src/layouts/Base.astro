@@ -46,7 +46,7 @@ const graph = {
         '@type': 'Place',
         address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: SITE.country },
       },
-      alumniOf: EDUCATION.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.school.replace(/\s*\(.*\)$/, '') })),
+      alumniOf: [...new Set(EDUCATION.map((e) => e.school.replace(/\s*\(.*\)$/, '')))].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
       hasCredential: CERTIFICATES.map((c) => ({
         '@type': 'EducationalOccupationalCredential',
         name: c.name,
