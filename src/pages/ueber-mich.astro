@@ -24,6 +24,12 @@ const jsonLd = [{
   name: `Über ${SITE.name}`,
   inLanguage: SITE.lang,
   mainEntity: { '@id': new URL('/#person', Astro.site).href },
+}, {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Start', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'Über mich', item: new URL('/ueber-mich/', Astro.site).href },
+  ],
 }];
 ---
 <Base title="Über mich" description={`Werdegang, Schwerpunkte und Kompetenzen von ${SITE.name}, ${SITE.jobTitle}.`} type="profile" jsonLd={jsonLd}>

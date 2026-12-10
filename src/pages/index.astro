@@ -5,7 +5,7 @@ import Portrait from '../components/Portrait.astro';
 import { SITE, CERTIFICATES } from '../consts';
 import { getPosts } from '../lib';
 const posts = (await getPosts()).slice(0, 3);
-const certShort = CERTIFICATES.map((c) => c.name.match(/\(([^)]+)\)$/)?.[1] ?? c.name).join(' · ').replaceAll('-', '‑'); // geschützter Bindestrich: kein Umbruch in „AZ-900“
+const certShort = CERTIFICATES.map((c) => c.name.match(/\(([^)]+)\)$/)?.[1] ?? c.name); // Kürzel wie „AZ-900“; Umbruch verhindert .nowrap
 
 const focus = [
   { title: 'Softwarearchitektur', text: 'Tragfähige Strukturen für Systeme, die wachsen dürfen – pragmatisch statt dogmatisch.' },
@@ -17,7 +17,7 @@ const focus = [
   <section class="wrap hero" aria-labelledby="hero-title">
     <div>
       <p class="eyebrow">{SITE.shortTitle}</p>
-      <h1 id="hero-title">Hallo, ich bin Thorsten. Ich entwerfe Software&shy;architekturen – <span class="hl">zunehmend gemeinsam mit KI&#8209;Agenten.</span></h1>
+      <h1 id="hero-title">Hallo, ich bin Thorsten. Ich entwerfe Software&shy;architekturen – <span class="hl">zunehmend gemeinsam mit <span class="nowrap">KI-Agenten.</span></span></h1>
       <p class="lead">{SITE.jobTitle} bei {SITE.employer.name}. Ich bringe KI in die Softwareentwicklung – mit Begeisterung, aber auch mit kritischer Brille.</p>
       <div class="actions">
         <a class="btn btn-primary" href="/ueber-mich/">Mehr über mich <span class="arrow" aria-hidden="true">→</span></a>
@@ -31,7 +31,7 @@ const focus = [
         <div><dt>Rolle</dt><dd>{SITE.jobTitle}</dd></div>
         <div><dt>Unternehmen</dt><dd>{SITE.employer.name}</dd></div>
         <div><dt>Standort</dt><dd>{SITE.location}</dd></div>
-        <div><dt>Zertifizierungen</dt><dd>{certShort}</dd></div>
+        <div><dt>Zertifizierungen</dt><dd>{certShort.map((c, i) => <>{i > 0 && ' · '}<span class="nowrap">{c}</span></>)}</dd></div>
       </dl>
     </aside>
   </section>
