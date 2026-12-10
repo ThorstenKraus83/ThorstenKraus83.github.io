@@ -43,7 +43,7 @@ npm run check:w3c
 
 ## Veröffentlichen auf GitHub Pages
 
-Die Seite liegt im öffentlichen Repository [`ThorstenKraus83/ThorstenKraus83.github.io`](https://github.com/ThorstenKraus83/ThorstenKraus83.github.io) und ist unter **https://thorstenkraus83.github.io/** erreichbar.
+Die Seite liegt im öffentlichen Repository [`ThorstenKraus83/ThorstenKraus83.github.io`](https://github.com/ThorstenKraus83/ThorstenKraus83.github.io) und ist unter **https://thorsten-kraus.com/** erreichbar (eigene Domain, in Settings → Pages eingetragen; DNS: A-Records auf 185.199.108–111.153, `www` als CNAME auf `thorstenkraus83.github.io`). Die Adresse `thorstenkraus83.github.io` leitet automatisch dorthin um. Eine `CNAME`-Datei ist beim Deployment über GitHub Actions nicht nötig.
 
 Der Workflow `.github/workflows/deploy.yml` baut und veröffentlicht die Seite automatisch bei jedem Push auf `main` (manuell auch über „Run workflow“ im Tab *Actions*). Voraussetzung: Im Repository steht unter **Settings → Pages → Source** „GitHub Actions“.
 

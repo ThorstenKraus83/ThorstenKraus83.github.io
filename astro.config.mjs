@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // Adresse der Seite (wichtig für Canonical-URLs, Sitemap, RSS, JSON-LD)
 export default defineConfig({
-  site: 'https://thorstenkraus83.github.io',
+  site: 'https://thorsten-kraus.com',
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'always' },
   compressHTML: true,
